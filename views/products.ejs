@@ -19,40 +19,25 @@
   <section class="products-page">
     <h1>All Products</h1>
 
-    <div class="search-bar">
-      <input type="text" placeholder="Search products...">
-      <button class="btn">Search</button>
-    </div>
+    <form class="search-bar" action="/products" method="GET">
+      <input type="text" name="search" placeholder="Search products..." value="<%= search %>">
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    <% if (products.length === 0) { %>
+      <p style="text-align:center; color:#888; margin-top:30px;">No products found for "<%= search %>"</p>
+    <% } %>
 
     <div class="product-grid">
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="Product">
-        <h3>Product One</h3>
-        <p class="category">Electronics</p>
-        <p class="price">$29.99</p>
-        <a href="/products/1" class="btn">View Details</a>
-      </div>
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="Product">
-        <h3>Product Two</h3>
-        <p class="category">Clothing</p>
-        <p class="price">$49.99</p>
-        <a href="/products/2" class="btn">View Details</a>
-      </div>
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="Product">
-        <h3>Product Three</h3>
-        <p class="category">Books</p>
-        <p class="price">$19.99</p>
-        <a href="/products/3" class="btn">View Details</a>
-      </div>
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="Product">
-        <h3>Product Four</h3>
-        <p class="category">Electronics</p>
-        <p class="price">$99.99</p>
-        <a href="/products/4" class="btn">View Details</a>
-      </div>
+      <% products.forEach(product => { %>
+        <div class="product-card">
+          <img src="<%= product.image %>" alt="<%= product.name %>">
+          <h3><%= product.name %></h3>
+          <p class="category"><%= product.category %></p>
+          <p class="price">$<%= product.price %></p>
+          <a href="/products/<%= product._id %>" class="btn">View Details</a>
+        </div>
+      <% }) %>
     </div>
   </section>
 

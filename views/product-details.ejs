@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShopHub - Product Details</title>
+  <title>ShopHub - <%= product.name %></title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -19,17 +19,14 @@
   <section class="product-details">
     <div class="details-container">
       <div class="details-image">
-        <img src="https://via.placeholder.com/350" alt="Product">
+        <img src="<%= product.image %>" alt="<%= product.name %>">
       </div>
       <div class="details-info">
-        <h1>Product Name</h1>
-        <p class="category">Category: Electronics</p>
-        <p class="price">$29.99</p>
-        <p class="stock">In Stock: 15 items</p>
-        <p class="description">
-          This is a sample product description. It gives the customer
-          all the information they need to make a purchase decision.
-        </p>
+        <h1><%= product.name %></h1>
+        <p class="category">Category: <%= product.category %></p>
+        <p class="price">$<%= product.price %></p>
+        <p class="stock">In Stock: <%= product.stock %> items</p>
+        <p class="description"><%= product.description %></p>
         <button class="btn">Add to Cart</button>
         <a href="/products" class="btn btn-outline">Back to Products</a>
       </div>

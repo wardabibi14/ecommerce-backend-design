@@ -25,24 +25,15 @@
   <section class="featured">
     <h2>Featured Products</h2>
     <div class="product-grid">
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="Product">
-        <h3>Product One</h3>
-        <p>$29.99</p>
-        <a href="/products/1" class="btn">View</a>
-      </div>
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="Product">
-        <h3>Product Two</h3>
-        <p>$49.99</p>
-        <a href="/products/2" class="btn">View</a>
-      </div>
-      <div class="product-card">
-        <img src="https://via.placeholder.com/200" alt="Product">
-        <h3>Product Three</h3>
-        <p>$19.99</p>
-        <a href="/products/3" class="btn">View</a>
-      </div>
+      <% products.forEach(product => { %>
+        <div class="product-card">
+          <img src="<%= product.image %>" alt="<%= product.name %>">
+          <h3><%= product.name %></h3>
+          <p class="category"><%= product.category %></p>
+          <p class="price">$<%= product.price %></p>
+          <a href="/products/<%= product._id %>" class="btn">View</a>
+        </div>
+      <% }) %>
     </div>
   </section>
 
