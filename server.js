@@ -9,21 +9,17 @@ require('dotenv').config();
 
 const app = express();
 
-// Middleware
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// View engine
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// Connect to MongoDB
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('✅ MongoDB Connected!'))
   .catch(err => console.log('❌ Error:', err));
 
-// Auth middleware
 function getUser(req) {
   try {
     const token = req.cookies.token;
@@ -33,62 +29,69 @@ function getUser(req) {
   }
 }
 
-// Auth routes
 app.use('/', authRoutes);
 
-// Home
 app.get('/', async (req, res) => {
-  const user = getUser(req);
-  const products = await Product.find();
-  res.render('home', { products, user });
+  try {
+    const user = getUser(req);
+    const products = await Product.find();
+    res.render('home', { products, user });
+  } catch (err) {
+    res.render('home', { products: [], user: null });
+  }
 });
 
-// Products with search + pagination
 app.get('/products', async (req, res) => {
-  const user = getUser(req);
-  const search = req.query.search || '';
-  const page = parseInt(req.query.page) || 1;
-  const limit = 4;
-  const skip = (page - 1) * limit;
-
-  const query = {
-    $or: [
-      { name: { $regex: search, $options: 'i' } },
-      { category: { $regex: search, $options: 'i' } }
-    ]
-  };
-
-  const total = await Product.countDocuments(query);
-  const products = await Product.find(query).skip(skip).limit(limit);
-  const totalPages = Math.ceil(total / limit);
-
-  res.render('products', { products, search, page, totalPages, user });
+  try {
+    const user = getUser(req);
+    const search = req.query.search || '';
+    const page = parseInt(req.query.page) || 1;
+    const limit = 4;
+    const skip = (page - 1) * limit;
+    const query = {
+      $or: [
+        { name: { $regex: search, $options: 'i' } },
+        { category: { $regex: search, $options: 'i' } }
+      ]
+    };
+    const total = await Product.countDocuments(query);
+    const products = await Product.find(query).skip(skip).limit(limit);
+    const totalPages = Math.ceil(total / limit);
+    res.render('products', { products, search, page, totalPages, user });
+  } catch (err) {
+    res.render('products', { products: [], search: '', page: 1, totalPages: 1, user: null });
+  }
 });
 
-// Single product
 app.get('/products/:id', async (req, res) => {
-  const user = getUser(req);
-  const product = await Product.findById(req.params.id);
-  res.render('product-details', { product, user });
+  try {
+    const user = getUser(req);
+    const product = await Product.findById(req.params.id);
+    res.render('product-details', { product, user });
+  } catch (err) {
+    res.redirect('/products');
+  }
 });
 
-// Add product page (protected)
 app.get('/add-product', (req, res) => {
   const user = getUser(req);
   if (!user) return res.redirect('/login');
   res.render('add-product', { user });
 });
 
-// Handle add product
 app.post('/add-product', async (req, res) => {
-  const user = getUser(req);
-  if (!user) return res.redirect('/login');
-  const { name, price, category, description, stock, image } = req.body;
-  await Product.create({
-    name, price, category, description,
-    stock, image: image || 'https://via.placeholder.com/200'
-  });
-  res.redirect('/products');
+  try {
+    const user = getUser(req);
+    if (!user) return res.redirect('/login');
+    const { name, price, category, description, stock, image } = req.body;
+    await Product.create({
+      name, price, category, description,
+      stock, image: image || 'https://via.placeholder.com/200'
+    });
+    res.redirect('/products');
+  } catch (err) {
+    res.redirect('/add-product');
+  }
 });
 
 app.listen(process.env.PORT, () => {
