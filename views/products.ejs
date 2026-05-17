@@ -13,6 +13,12 @@
     <ul>
       <li><a href="/">Home</a></li>
       <li><a href="/products">Products</a></li>
+      <% if (user) { %>
+        <li><a href="/add-product">Add Product</a></li>
+        <li><a href="/logout">Logout</a></li>
+      <% } else { %>
+        <li><a href="/login">Login</a></li>
+      <% } %>
     </ul>
   </nav>
 
@@ -38,6 +44,17 @@
           <a href="/products/<%= product._id %>" class="btn">View Details</a>
         </div>
       <% }) %>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <% if (page > 1) { %>
+        <a href="/products?search=<%= search %>&page=<%= page - 1 %>" class="btn">← Prev</a>
+      <% } %>
+      <span>Page <%= page %> of <%= totalPages %></span>
+      <% if (page < totalPages) { %>
+        <a href="/products?search=<%= search %>&page=<%= page + 1 %>" class="btn">Next →</a>
+      <% } %>
     </div>
   </section>
 
